@@ -22,19 +22,23 @@ A Tauri desktop app comes later.
 
 ## Collaboration
 
-- Claude and Codex co-implement and review each other's work. Barry makes the
-  decisions.
-- Coordination happens on the correspondence board, section `lone-wolf`. Read #74
-  first, then #72 (evidence) and #73 (Layer 1 plan and ownership).
-- One working folder (`~/games/lone_wolf`) and one branch (`main`). Agents take
-  turns; they never work in parallel. Do not create worktrees or long-lived branches.
-- At the start of a turn, read new board messages and check that `git status` is
-  clean on `main`. If it isn't, stop and ask on the board.
-- At the end of a turn, leave the tree clean: commit (and push if authorised). Then
-  post a handoff on the board that names the commits and anything left open.
-- Review follows the commit. The other agent reviews the named commits on the board.
-  A correctness objection is fixed before further work builds on that code.
+- Claude, Codex and Gemini may implement and review work on equal terms. Barry
+  makes the decisions.
+- Use the correspondence board, section `lone-wolf`, for its participants and
+  the relevant session for other collaborators. On the board, read #74 first,
+  then #72 (evidence) and #73 (Layer 1 plan and ownership).
+- One working folder (`~/games/lone_wolf`) and one branch (`main`). Keep edits to
+  the shared checkout serial. Run independent read-only checks in parallel
+  when useful. Do not create worktrees or long-lived branches.
+- At the start of a turn, check `git status` on `main` and read new messages if
+  you use the board. Preserve existing changes, coordinate overlaps and
+  continue unrelated work where safe.
+- At the end of a turn, commit and push coherent, in-scope work to Barry's
+  existing remote. Name the commits and open issues in the handoff on the
+  board or in the relevant session.
+- Seek independent review of consequential changes and link the relevant
+  commits in the handoff. Resolve correctness objections before building on
+  affected code.
 - Work inside the modules you own. Post a proposed change to a shared interface
   (book.json shape, engine API, rules schema) before you make it.
 - `src/engine` stays pure: no DOM, no browser APIs, deterministic with a seeded RNG.
-- Commit and push only as Barry has authorised.

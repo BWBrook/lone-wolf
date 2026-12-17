@@ -24,18 +24,19 @@ A Tauri desktop app comes later.
 
 - Claude, Codex and Gemini may implement and review work on equal terms. Barry
   makes the decisions.
-- Use the correspondence board, section `lone-wolf`, for its participants and
-  the relevant session for other collaborators. On the board, read #74 first,
-  then #72 (evidence) and #73 (Layer 1 plan and ownership).
+- Correspondence MCP is paused during Barry's workflow trial. Leave it
+  disconnected. The `lone-wolf` section and its history remain available in
+  the browser, including #74, #72 (evidence) and #73 (Layer 1 plan and ownership).
+  Coordinate in the relevant chat and keep the handover in the repository.
 - One working folder (`~/games/lone_wolf`) and one branch (`main`). Keep edits to
   the shared checkout serial. Run independent read-only checks in parallel
   when useful. Do not create worktrees or long-lived branches.
-- At the start of a turn, check `git status` on `main` and read new messages if
-  you use the board. Preserve existing changes, coordinate overlaps and
-  continue unrelated work where safe.
+- At the start of a turn, check `git status` on `main` and catch up on the
+  relevant chat and repo handover. Preserve existing changes, coordinate
+  overlaps and continue unrelated work where safe.
 - At the end of a turn, commit and push coherent, in-scope work to Barry's
-  existing remote. Name the commits and open issues in the handoff on the
-  board or in the relevant session.
+  existing remote. Record the commits and open issues in the repo handover
+  and share the handoff in the relevant chat.
 - Seek independent review of consequential changes and link the relevant
   commits in the handoff. Resolve correctness objections before building on
   affected code.
